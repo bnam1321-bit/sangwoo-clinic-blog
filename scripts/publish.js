@@ -111,20 +111,22 @@ indexContent = indexContent.replace(blogGridPattern, `<div class="blog-grid">\n$
 fs.writeFileSync(indexFile, indexContent, 'utf8');
 console.log("Updated index.html with the new post card.");
 
-// 6. Rebuild sidebar recommended links in all blog posts
+// 6. Rebuild sidebar recommended links in all blog posts (same-category prioritized)
 const rebuildSidebars = () => {
   const allBlogFiles = fs.readdirSync(blogDir).filter(file => file.endsWith('.html'));
   
-  // Read and parse all post details (title, date, url)
+  // Read and parse all active post details (skip noindex redirect stubs)
   const posts = allBlogFiles.map(filename => {
     const filePath = path.join(blogDir, filename);
     const content = fs.readFileSync(filePath, 'utf8');
+    if (/<meta name="robots" content="[^"]*noindex/i.test(content)) return null;
     
-    // Get title
     const titleMatch = content.match(/<h1 class="post-detail-title">(.*?)<\/h1>/);
-    const title = titleMatch ? titleMatch[1].trim() : "건강 정보";
+    const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '').trim() : "건강 정보";
     
-    // Get date
+    const badgeMatch = content.match(/<span class="post-category-tag">(.*?)<\/span>/);
+    const badge = badgeMatch ? badgeMatch[1].replace(/<[^>]+>/g, '').trim() : "내과 건강정보";
+
     const dateMatch = content.match(/<span class="post-publish-date">[\s\S]*?<span id="publish-date">(.*?)<\/span>/) || content.match(/<span class="post-publish-date">작성일:\s*(.*?)<\/span>/);
     let date = dateMatch ? dateMatch[1].replace(/<[^>]+>/g, '').trim() : "2026-06-30";
     if (!date || date.length < 10) date = "2026-06-30";
@@ -132,26 +134,29 @@ const rebuildSidebars = () => {
     return {
       filename,
       title,
+      badge,
       date,
       url: `./${filename}`
     };
-  });
+  }).filter(Boolean);
 
   // Sort posts by date descending
   posts.sort((a, b) => b.date.localeCompare(a.date));
 
-  // Update sidebar in each blog post file
-  allBlogFiles.forEach(filename => {
-    const filePath = path.join(blogDir, filename);
+  // Update sidebar in each active blog post file
+  posts.forEach(curr => {
+    const filePath = path.join(blogDir, curr.filename);
     let content = fs.readFileSync(filePath, 'utf8');
     
-    // Filter out current post from sidebar recommended list (keep max 5 recommendations)
-    const otherPosts = posts.filter(p => p.filename !== filename).slice(0, 5);
+    // Prioritize same-category posts first!
+    const sameCat = posts.filter(p => p.filename !== curr.filename && p.badge === curr.badge);
+    const otherCat = posts.filter(p => p.filename !== curr.filename && p.badge !== curr.badge);
+    const recommended = [...sameCat, ...otherCat].slice(0, 6);
     
     let sidebarHtml = `<div class="sidebar-posts-list">\n`;
-    otherPosts.forEach(op => {
+    recommended.forEach(op => {
       sidebarHtml += `            <div class="sidebar-post-item">
-              <a href="${op.url}" class="sidebar-post-link">${op.title}</a>
+              <a href="${op.url}" class="sidebar-post-link">[${op.badge}] ${op.title}</a>
               <span class="sidebar-post-date">${op.date}</span>
             </div>\n`;
     });
@@ -162,11 +167,11 @@ const rebuildSidebars = () => {
       content = content.replace(sidebarPattern, `          ${sidebarHtml}\n        </div>\n      </aside>`);
       fs.writeFileSync(filePath, content, 'utf8');
     } else {
-      console.log(`Warning: Could not find sidebar recommended posts container in ${filename}`);
+      console.log(`Warning: Could not find sidebar recommended posts container in ${curr.filename}`);
     }
   });
 
-  console.log("Successfully rebuilt recommended health posts sidebars in all blog files.");
+  console.log("Successfully rebuilt category-clustered recommended posts sidebars in all active blog files.");
 };
 
 rebuildSidebars();

@@ -20,53 +20,48 @@ const model = genAI.getGenerativeModel({
   }
 });
 
-// Comprehensive curated topic pool (compliant with Medical Service Act Art. 56)
+// Comprehensive curated topic pool (strictly non-overlapping, focused on Diabetes, Chronic Disease, Endoscopy, Checkup)
 const topicPool = [
-  // 1. Hemodialysis (인공신장실/혈액투석)
+  // 1. Diabetes Clinic (당뇨 클리닉)
   {
-    category: 'hemodialysis',
-    name: '인공신장실/혈액투석',
-    badge: '인공신장실',
-    icon: 'fa-solid fa-heart-pulse',
-    gradient: 'card-header-gradient-6',
-    topic: '혈액투석 환자의 고칼륨혈증 위험성과 안전한 칼륨 조절 식사 가이드',
-    keyPoints: '혈중 칼륨 5.5mEq/L 초과 시 부정맥 및 심정지 위험, 채소 데쳐먹기 조리법, 칼륨 함량 높은 과일/채소 대체표, 인 결합제 및 칼륨 흡착제 올바른 복용'
+    category: 'diabetes',
+    name: '당뇨 클리닉',
+    badge: '당뇨 클리닉',
+    icon: 'fa-solid fa-droplet',
+    gradient: 'card-header-gradient-7',
+    dedupeKeywords: ['아침 공복혈당', '새벽현상', '소모기'],
+    topic: '당뇨 환자의 아침 공복혈당이 유독 높은 이유: 새벽현상(Dawn Phenomenon)과 소모기 현상 감별 및 야식·취침 전 관리',
+    keyPoints: '새벽 성장호르몬·코르티솔 분비로 인한 간의 포도당 방출(새벽현상) vs 새벽 저혈당 후 반동성 고혈당(소모기 현상) 감별, 새벽 3시 혈당 또는 연속혈당측정기 확인법, 저녁 식사 및 약물 조절'
   },
   {
-    category: 'hemodialysis',
-    name: '인공신장실/혈액투석',
-    badge: '인공신장실',
-    icon: 'fa-solid fa-heart-pulse',
-    gradient: 'card-header-gradient-6',
-    topic: '혈액투석 환자의 고인산혈증과 신성 골이영양증 예방: 인 결합제 복용과 식이 관리',
-    keyPoints: '투석 환자의 혈중 인(P) 목표치(3.5~5.5mg/dL), 부갑상선호르몬(PTH) 상승과 혈관 석회화 기전, 가공식품 무기인 차단, 식사와 함께 복용하는 인 결합제 수칙'
+    category: 'diabetes',
+    name: '당뇨 클리닉',
+    badge: '당뇨 클리닉',
+    icon: 'fa-solid fa-droplet',
+    gradient: 'card-header-gradient-7',
+    dedupeKeywords: ['근감소증', '허벅지 근육', '근력 운동'],
+    topic: '당뇨병 환자의 근감소증 예방과 혈당을 낮추는 하체(허벅지) 근력·유산소 복합 운동 처방 가이드',
+    keyPoints: '골격근이 전신 포도당의 70%를 흡수하는 기전, 고령 당뇨 환자의 근감소증 위험, 식후 30분 걷기와 주 3회 스쿼트·계단 오르기 운동 프로토콜, 운동 전후 저혈당 예방 혈당 체크 기준'
   },
   {
-    category: 'hemodialysis',
-    name: '인공신장실/혈액투석',
-    badge: '인공신장실',
-    icon: 'fa-solid fa-heart-pulse',
-    gradient: 'card-header-gradient-6',
-    topic: '고효율 온라인 혈액투석여과(Online HDF)의 원리와 중분자 요독물질 제거 효과',
-    keyPoints: '확산 방식과 대류 기전 결합, 중분자 요독물질(베타2-미크로그로불린) 제거율, 투석 아밀로이드증 및 소양증 예방, 심혈관 합병증 감소, 상우내과의원 인공신장실 시스템'
+    category: 'diabetes',
+    name: '당뇨 클리닉',
+    badge: '당뇨 클리닉',
+    icon: 'fa-solid fa-droplet',
+    gradient: 'card-header-gradient-7',
+    dedupeKeywords: ['당뇨 환자 과일', '당지수', 'GI 지수'],
+    topic: '당뇨 환자의 과일·간식 섭취 기준: 당지수(GI)와 당부하지수(GL)로 알아보는 안전한 1회 과일 교환단위',
+    keyPoints: '과일 속 과당과 혈당 상승 속도, 1교환단위(50kcal) 기준 사과·배·딸기·토마토 적정 섭취량, 갈아 마시는 주스·말린 과일 금지 원칙, 식후 즉시 대신 식간에 소량 섭취하는 요령'
   },
   {
-    category: 'hemodialysis',
-    name: '인공신장실/혈액투석',
-    badge: '인공신장실',
-    icon: 'fa-solid fa-heart-pulse',
-    gradient: 'card-header-gradient-6',
-    topic: '혈액투석 환자의 신성 빈혈 원인과 조혈호르몬(EPO)·철분제 맞춤 치료',
-    keyPoints: '신장 에리스로포이에틴 생성 저하 기전, 목표 헤모글로빈(10~11.5g/dL) 유지 기준, 혈청 페리틴 및 철포화도 모니터링, 피로감·심비대 예방'
-  },
-  {
-    category: 'hemodialysis',
-    name: '인공신장실/혈액투석',
-    badge: '인공신장실',
-    icon: 'fa-solid fa-heart-pulse',
-    gradient: 'card-header-gradient-6',
-    topic: '혈액투석 혈관 동정맥루(AVF) 협착 예방과 혈류 모니터링 자가 관리법',
-    keyPoints: '동정맥루 혈류 잡음(Thrill & Bruit) 매일 청진 및 촉진, 혈관 압박 금지 수칙, 투석 바늘 천자 부위 지혈 및 감염 예방, 혈관 협착 조기 발견'
+    category: 'diabetes',
+    name: '당뇨 클리닉',
+    badge: '당뇨 클리닉',
+    icon: 'fa-solid fa-droplet',
+    gradient: 'card-header-gradient-7',
+    dedupeKeywords: ['당뇨 환자 예방접종', '독감', '폐렴구균', '대상포진'],
+    topic: '당뇨병 환자가 반드시 챙겨야 할 성인 필수 예방접종(독감·폐렴구균·대상포진)과 감염 시 아픈 날(Sick Day) 혈당 관리',
+    keyPoints: '고혈당으로 인한 백혈구 면역 기능 저하, 감염 시 스트레스 호르몬 분비로 인한 급성 고혈당(케톤산증·고삼투압 상태) 위험, 당뇨 환자 권장 예방접종 스케줄과 감기·장염 시 수분·약물 관리'
   },
 
   // 2. Endoscopy (위·대장내시경)
@@ -76,15 +71,7 @@ const topicPool = [
     badge: '위·대장내시경',
     icon: 'fa-solid fa-stethoscope',
     gradient: 'card-header-gradient-2',
-    topic: '역류성 식도염(GERD)의 재발 원인과 위내시경 식도 점막 정밀 진단 및 생활수칙',
-    keyPoints: '하부식도괄약근 압력 저하 기전, 가슴 쓰림·목 이물감·만성 기침 증상 감별, LA 분류에 따른 내시경 식도염 등급, 양성자펌프억제제(PPI) 복용과 식후 3시간 취침 금지'
-  },
-  {
-    category: 'endoscopy',
-    name: '위·대장내시경',
-    badge: '위·대장내시경',
-    icon: 'fa-solid fa-stethoscope',
-    gradient: 'card-header-gradient-2',
+    dedupeKeywords: ['위궤양', '십이지장궤양'],
     topic: '위궤양과 십이지장궤양의 통증 차이점 및 위내시경 조직검사와 헬리코박터 제균 치료',
     keyPoints: '식후 통증(위궤양) vs 공복·야간 통증(십이지장궤양) 비교, 비스테로이드성 소염진통제(NSAIDs)와 헬리코박터균 원인, 악성 궤양 감별을 위한 조직검사 및 추적 내시경'
   },
@@ -94,17 +81,9 @@ const topicPool = [
     badge: '위·대장내시경',
     icon: 'fa-solid fa-stethoscope',
     gradient: 'card-header-gradient-2',
-    topic: '대장내시경 당일 용종절제술(EMR) 후 식사 주의사항과 지연성 출혈 예방 수칙',
-    keyPoints: '선종성 용종 제거 후 점막 치유 과정, 시술 당일 미음·흰죽 단계별 식이 진행, 1~2주간 금주·사우나·격렬한 운동·자극적 음식 제한, 혈변·복통 시 내원 기준'
-  },
-  {
-    category: 'endoscopy',
-    name: '위·대장내시경',
-    badge: '위·대장내시경',
-    icon: 'fa-solid fa-stethoscope',
-    gradient: 'card-header-gradient-2',
-    topic: '과민성 대장증후군(IBS)과 염증성 장질환 감별을 위한 대장내시경 검사의 중요성',
-    keyPoints: '반복되는 설사·변비·복부 팽만감의 원인, 기질적 질환(대장암, 궤양성 대장염, 크론병) 배제를 위한 대장내시경 적응증, 저포드맵(Low-FODMAP) 식단 관리'
+    dedupeKeywords: ['용종절제술', '지연성 출혈', '식사 주의사항'],
+    topic: '대장내시경 당일 용종절제술(EMR) 후 단계별 식사 가이드와 지연성 출혈 예방 수칙',
+    keyPoints: '선종성 용종 제거 후 점막 치유 과정, 시술 당일 금식·미음·흰죽 단계별 식이 진행, 1~2주간 금주·사우나·격렬한 운동·자극적 음식 제한, 혈변·복통 시 내원 기준'
   },
 
   // 3. Health Checkup (건강검진)
@@ -114,26 +93,9 @@ const topicPool = [
     badge: '건강검진',
     icon: 'fa-solid fa-clipboard-user',
     gradient: 'card-header-gradient-3',
-    topic: '경동맥 초음파 검사로 확인하는 혈관 내막두께(IMT)와 뇌졸중·심혈관 질환 조기 예방',
-    keyPoints: '경동맥 내중막 두께(IMT 1.0mm 이상)와 동맥경화반(Plaque)의 의미, 고혈압·당뇨·고지혈증 환자의 뇌경색 위험도 예측, 스타틴 약물 치료 및 정기 추적 주기'
-  },
-  {
-    category: 'checkup',
-    name: '건강검진',
-    badge: '건강검진',
-    icon: 'fa-solid fa-clipboard-user',
-    gradient: 'card-header-gradient-3',
-    topic: '갑상선 초음파와 혈액검사(TSH·Free T4)로 감별하는 갑상선 결절 및 기능 이상',
+    dedupeKeywords: ['갑상선 초음파', '갑상선 결절', 'TSH'],
+    topic: '갑상선 초음파와 혈액검사(TSH·Free T4)로 감별하는 갑상선 결절 및 기능항진증·기능저하증',
     keyPoints: '갑상선 기능항진증 vs 기능저하증 증상과 호르몬 수치 해석, 갑상선 결절의 초음파 K-TIRADS 분류, 세침흡인세포검사 적응증과 정기 추적 관찰'
-  },
-  {
-    category: 'checkup',
-    name: '건강검진',
-    badge: '건강검진',
-    icon: 'fa-solid fa-clipboard-user',
-    gradient: 'card-header-gradient-3',
-    topic: '건강검진 빈혈 수치(헤모글로빈·페리틴) 저하의 원인과 소화기 잠혈 정밀 감별',
-    keyPoints: '성인 남성(13g/dL 미만)·여성(12g/dL 미만) 빈혈 진단 기준, 철결핍성 빈혈과 위·대장 만성 출혈(위궤양, 대장암)의 연관성, 내시경 검사와 철분제 복용 원칙'
   },
 
   // 4. Chronic Disease (만성질환)
@@ -143,8 +105,9 @@ const topicPool = [
     badge: '만성질환',
     icon: 'fa-solid fa-capsules',
     gradient: 'card-header-gradient-4',
-    topic: '고혈압 단계별 진단 기준과 올바른 가정 혈압 측정법 및 약물 복용 수칙',
-    keyPoints: '수축기 140mmHg / 이완기 90mmHg 진단 기준, 백의고혈압 vs 가면고혈압 감별, 올바른 혈압계 착용 및 아침/저녁 측정법, 임의 투약 중단 시 반동성 고혈압 위험'
+    dedupeKeywords: ['가정 혈압', '백의고혈압', '가면고혈압'],
+    topic: '고혈압 단계별 진단 기준과 백의고혈압·가면고혈압 감별을 위한 올바른 가정 혈압 측정법',
+    keyPoints: '진료실 혈압 140/90 vs 가정혈압 135/85 진단 기준, 백의고혈압과 가면고혈압 감별, 아침 기상 후 1시간 이내·취침 전 올바른 혈압 측정 자세와 기록법'
   },
   {
     category: 'chronic',
@@ -152,57 +115,9 @@ const topicPool = [
     badge: '만성질환',
     icon: 'fa-solid fa-capsules',
     gradient: 'card-header-gradient-4',
-    topic: '고지혈증 치료제(스타틴) 복용 시 흔한 오해와 근육통 등 부작용 대처법',
-    keyPoints: '스타틴의 동맥경화반 안정화 기전, 꾸준한 복용이 필요한 의학적 이유, 근육통·간수치 미세 상승 시 용량 조절 및 에제티미브 병용, 정기 혈액검사의 중요성'
-  },
-  {
-    category: 'chronic',
-    name: '만성질환',
-    badge: '만성질환',
-    icon: 'fa-solid fa-capsules',
-    gradient: 'card-header-gradient-4',
-    topic: '고요산혈증과 통풍 발작 예방: 혈중 요산 수치(7.0mg/dL) 관리와 퓨린 제한 식이요법',
-    keyPoints: '요산 결정 침착으로 인한 급성 통풍성 관절염과 통풍성 신증 위험, 요산 강하제(알로푸리놀·페북소스타트) 장기 복용 원칙, 맥주·내장류·과당 제한과 수분 섭취'
-  },
-
-  // 5. Kidney Disease (신장질환/콩팥건강)
-  {
-    category: 'kidney',
-    name: '신장질환/콩팥건강',
-    badge: '신장질환',
-    icon: 'fa-solid fa-vial-circle-check',
-    gradient: 'card-header-gradient-1',
-    topic: '만성 콩팥병 환자가 주의해야 할 약물: 비스테로이드성 소염진통제(NSAIDs)와 조영제 신독성 예방',
-    keyPoints: '소염진통제가 신장 수입세동맥을 수축시켜 급성 신손상을 유발하는 기전, CT 조영제 검사 전후 수액 처치, 건강기능식품·달인 물 무분별한 섭취 금물'
-  },
-  {
-    category: 'kidney',
-    name: '신장질환/콩팥건강',
-    badge: '신장질환',
-    icon: 'fa-solid fa-vial-circle-check',
-    gradient: 'card-header-gradient-1',
-    topic: '고혈압성 신증(고혈압에 의한 콩팥 손상)의 기전과 신장 기능 보호를 위한 목표 혈압',
-    keyPoints: '지속적인 고혈압이 사구체 모세혈관 경화증을 일으키는 과정, 단백뇨 동반 만성 콩팥병 환자의 목표 혈압(130/80mmHg 미만), RAS 차단제(ARB/ACEi) 치료'
-  },
-
-  // 6. Diabetes Clinic (당뇨 클리닉)
-  {
-    category: 'diabetes',
-    name: '당뇨 클리닉',
-    badge: '당뇨 클리닉',
-    icon: 'fa-solid fa-droplet',
-    gradient: 'card-header-gradient-7',
-    topic: '식후 혈당 스파이크를 잡는 식사 순서(채소-단백질-탄수화물)와 자가혈당 관리법',
-    keyPoints: '급격한 혈당 상승이 혈관 내피세포 손상을 유발하는 기전, 식이섬유 선섭취를 통한 포도당 흡수 지연, 식후 30분 걷기 운동의 인슐린 감수성 개선 효과'
-  },
-  {
-    category: 'diabetes',
-    name: '당뇨 클리닉',
-    badge: '당뇨 클리닉',
-    icon: 'fa-solid fa-droplet',
-    gradient: 'card-header-gradient-7',
-    topic: '공복혈당장애와 내당능장애(당뇨 전단계) 진단 기준 및 제2형 당뇨병 진행 예방 전략',
-    keyPoints: '공복혈당 100~125mg/dL, 당화혈색소 5.7~6.4%의 임상적 의미, 체중 5~7% 감량과 유산소·근력 복합 운동을 통한 인슐린 저항성 개선, 정기 혈액검사 주기'
+    dedupeKeywords: ['스타틴', '근육통', '에제티미브'],
+    topic: '고지혈증 치료제(스타틴) 복용 시 흔한 오해와 근육통·간수치 상승 등 부작용 대처법',
+    keyPoints: '스타틴의 동맥경화반 안정화 기전, 당뇨·고혈압 동반 환자의 꾸준한 복용이 필요한 의학적 이유, 근육통·간수치 미세 상승 시 용량 조절 및 에제티미브 병용 요법'
   }
 ];
 
@@ -210,7 +125,7 @@ function stripTags(str) {
   return (str || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-// Pick a topic not yet heavily duplicated in blog/ or drafts/
+// Strictly pick only a topic that is NOT already covered in blog/ or drafts/
 function selectTopic() {
   const blogDir = path.join(__dirname, '../blog');
   const draftsDir = path.join(__dirname, '../drafts');
@@ -220,18 +135,23 @@ function selectTopic() {
     if (!fs.existsSync(dir)) return;
     fs.readdirSync(dir).filter(f => f.endsWith('.html')).forEach(f => {
       const content = fs.readFileSync(path.join(dir, f), 'utf8');
+      if (/<meta name="robots" content="[^"]*noindex/i.test(content)) return;
       const m = content.match(/<h1 class="post-detail-title">([\s\S]*?)<\/h1>/);
       if (m) existingTitles.push(stripTags(m[1]));
     });
   });
 
   const unused = topicPool.filter(t => {
-    const coreWords = t.topic.split(/[\s,:()·]+/).filter(w => w.length >= 3).slice(0, 3);
-    return !existingTitles.some(et => coreWords.every(cw => et.includes(cw)));
+    const kws = t.dedupeKeywords || [];
+    return !existingTitles.some(et => kws.some(kw => et.includes(kw)));
   });
 
-  const pool = unused.length > 0 ? unused : topicPool;
-  return pool[Math.floor(Math.random() * pool.length)];
+  if (unused.length === 0) {
+    console.log("[AI Generator] All curated non-overlapping topics are already covered. Skipping draft generation to prevent duplicate posts.");
+    process.exit(0);
+  }
+
+  return unused[0];
 }
 
 const selected = selectTopic();
@@ -311,7 +231,6 @@ function assembleFullHtml(data) {
         "description": "인천광역시 계양구 계산역 4번 출구 도보 1분 거리에 위치한 내과·신장내과 의료기관. 신장내과 분과전문의 상주 고효율 혈액투석(Online HDF) 인공신장실, 대한위대장내시경학회 인증 위·대장내시경 전문의 당일 용종절제술(EMR), 건강보험심사평가원 고혈압·당뇨병 적정성 평가 1등급 만성질환 클리닉, 국민건강보험공단 국가건강검진 및 5대 암검진 센터 운영.",
         "url": `${SITE}/`,
         "sameAs": [
-          "http://www.sangumed.co.kr/",
           "https://naver.me/5ZJMYzjj"
         ],
         "logo": "https://cdn.imweb.me/upload/S202109145c6d02f1eb8c7/cc8033301742e.png",
@@ -509,10 +428,11 @@ ${JSON.stringify(schema, null, 2)}
         <div class="logo-text">상우내과의원<span>건강블로그</span></div>
       </a>
       <nav class="main-nav">
-        <a href="../index.html" class="nav-link">건강정보</a>
+        <a href="../index.html" class="nav-link">전체 건강정보</a>
+        <a href="./gyeyang-diabetes-grade1.html" class="nav-link">당뇨 1등급 클리닉</a>
         <a href="../index.html#clinic-info" class="nav-link">오시는 길</a>
-        <a href="http://www.sangumed.co.kr/" target="_blank" rel="noopener noreferrer" class="nav-cta">
-          <i class="fa-solid fa-house"></i> 병원 홈페이지
+        <a href="tel:032-551-0860" class="nav-cta">
+          <i class="fa-solid fa-phone"></i> 진료 예약·문의
         </a>
       </nav>
       <button class="menu-toggle" aria-label="메뉴 열기">
@@ -681,8 +601,9 @@ ${JSON.stringify(schema, null, 2)}
           &copy; 2026 상우내과의원. All Rights Reserved. 본 블로그의 건강정보는 일반적인 의료 상식이며 의사의 개별적 진단을 대체할 수 없습니다.
         </div>
         <div class="footer-legal">
-          <a href="http://www.sangumed.co.kr/" target="_blank" rel="noopener noreferrer">공식 홈페이지</a>
-          <a href="https://naver.me/5ZJMYzjj" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+          <a href="./gyeyang-diabetes-grade1.html">당뇨 1등급 클리닉</a>
+          <a href="https://naver.me/5ZJMYzjj" target="_blank" rel="noopener noreferrer">네이버 플레이스·지도</a>
+          <a href="../sitemap.xml">사이트맵</a>
         </div>
       </div>
     </div>

@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.sanguim.co.kr/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-diabetes-complications-screening.html</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-checkup-1795069063501.html</loc>
@@ -13,13 +19,25 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-hemodialysis-1794898510775.html</loc>
+    <loc>https://www.sanguim.co.kr/blog/hemodialysis-chronic-kidney-disease-essential-1702584000000.html</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-diabetes-1794463434927.html</loc>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-diabetes-hypoglycemia-guide.html</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-prediabetes-management.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-diabetes-1787817355875.html</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -31,7 +49,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-hemodialysis-1793856621928.html</loc>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-diabetes-cgm-monitoring.html</loc>
+    <lastmod>2026-11-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-diabetes-medications-insulin.html</loc>
+    <lastmod>2026-11-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-hemodialysis-1788235026887.html</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -97,7 +127,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-diabetes-1790656762665.html</loc>
+    <loc>https://www.sanguim.co.kr/blog/sangwoo-diabetes-early-symptoms-1785810909939.html</loc>
     <lastmod>2026-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -169,19 +199,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-hemodialysis-1788235026887.html</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-diabetes-1787817355875.html</loc>
-    <lastmod>2026-08-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-diabetes-1787620602604.html</loc>
+    <loc>https://www.sanguim.co.kr/blog/diabetes-early-symptoms-management.html</loc>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -189,12 +207,6 @@
   <url>
     <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-hemodialysis-1787188514726.html</loc>
     <lastmod>2026-08-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sanguim.co.kr/blog/hemodialysis-chronic-kidney-disease-essential-1702584000000.html</loc>
-    <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -211,26 +223,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-kidney-1785983781247.html</loc>
+    <loc>https://www.sanguim.co.kr/blog/gyeyang-kidney-diet-principles.html</loc>
     <lastmod>2026-08-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sanguim.co.kr/blog/sangwoo-diabetes-early-symptoms-1785810909939.html</loc>
-    <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.sanguim.co.kr/blog/gyeyang-auto-endoscopy-1785378460645.html</loc>
     <lastmod>2026-07-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sanguim.co.kr/blog/diabetes-early-symptoms-management.html</loc>
-    <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -297,12 +297,6 @@
   <url>
     <loc>https://www.sanguim.co.kr/blog/gyeyang-kidney-stones-symptoms.html</loc>
     <lastmod>2026-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sanguim.co.kr/blog/gyeyang-kidney-diet-principles.html</loc>
-    <lastmod>2026-06-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

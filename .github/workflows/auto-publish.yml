@@ -42,6 +42,9 @@ jobs:
             git commit -m "Auto-publish: Scheduled Tuesday/Thursday post release"
             git push origin main
             echo "Changes pushed successfully."
+            echo "Waiting 30s for hosting deployment before IndexNow ping..."
+            sleep 30
+            node scripts/notify-indexnow.js
           else
             echo "No new draft was published or no changes made."
           fi

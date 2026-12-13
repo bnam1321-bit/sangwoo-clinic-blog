@@ -143,13 +143,29 @@ const rebuildSidebars = () => {
   // Sort posts by date descending
   posts.sort((a, b) => b.date.localeCompare(a.date));
 
-  // Update sidebar in each active blog post file
+  // Update sidebar AND in-article topic cluster in each active blog post file
+  const badgeToPillar = {
+    '당뇨 클리닉': { filename: 'gyeyang-diabetes-grade1.html', label: '심평원 당뇨 1등급 · 일차의료 만성질환관리 사업 · 전담 코디네이터 1:1 당뇨 클리닉 대표 가이드' },
+    '만성질환': { filename: 'gyeyang-hypertension-grade1.html', label: '심평원 고혈압 적정성 평가 1등급 선정: 상우내과의원 맞춤 혈압·대사 관리 대표 가이드' },
+    '위·대장내시경': { filename: 'gyeyang-gastroscopy-specialist.html', label: '대한위대장내시경학회 인증 내시경전문의 & 올림푸스 CV-190 수면 위·대장내시경 대표 가이드' },
+    '건강검진': { filename: 'gyeyang-auto-checkup-1786412824585.html', label: '국민건강보험공단 국가건강검진 & 5대 암검진 주기 및 정밀 초음파 검진 대표 가이드' },
+    '신장질환': { filename: 'gyeyang-auto-kidney-20240726143000.html', label: '신장내과 분과전문의 사구체여과율(eGFR) 단계별 만성 콩팥병 1~5기 통합 관리 대표 가이드' },
+    '인공신장실': { filename: 'hemodialysis-chronic-kidney-disease-essential-1702584000000.html', label: '신장내과 전문의 상주 인공신장실: 고효율 온라인 혈액투석여과(Online HDF) 대표 가이드' }
+  };
+
   posts.forEach(curr => {
     const filePath = path.join(blogDir, curr.filename);
     let content = fs.readFileSync(filePath, 'utf8');
+    const pillar = badgeToPillar[curr.badge];
+    const dmPillar = badgeToPillar['당뇨 클리닉'];
     
-    // Prioritize same-category posts first!
+    // Prioritize same-category posts (pillar first)
     const sameCat = posts.filter(p => p.filename !== curr.filename && p.badge === curr.badge);
+    sameCat.sort((a, b) => {
+      if (pillar && a.filename === pillar.filename) return -1;
+      if (pillar && b.filename === pillar.filename) return 1;
+      return b.date.localeCompare(a.date);
+    });
     const otherCat = posts.filter(p => p.filename !== curr.filename && p.badge !== curr.badge);
     const recommended = [...sameCat, ...otherCat].slice(0, 6);
     
@@ -165,13 +181,29 @@ const rebuildSidebars = () => {
     const sidebarPattern = /[ \t]*<div class="sidebar-posts-list">[\s\S]*?<\/div>\r?\n\s*<\/div>\r?\n\s*<\/aside>/;
     if (sidebarPattern.test(content)) {
       content = content.replace(sidebarPattern, `          ${sidebarHtml}\n        </div>\n      </aside>`);
-      fs.writeFileSync(filePath, content, 'utf8');
-    } else {
-      console.log(`Warning: Could not find sidebar recommended posts container in ${curr.filename}`);
     }
+
+    // Refresh in-article topic cluster box
+    const limit = curr.badge === '당뇨 클리닉' ? 8 : 5;
+    const clusterItems = sameCat.filter(p => !pillar || p.filename !== pillar.filename).slice(0, limit);
+    let pillarHtml = '';
+    if (pillar && pillar.filename !== curr.filename) {
+      pillarHtml += `            <div class="post-topic-cluster-pillar">\n              <a href="./${pillar.filename}">\n                <i class="fa-solid fa-star" style="color:#eab308;"></i>\n                <span>[대표 가이드] ${pillar.label}</span>\n                <i class="fa-solid fa-arrow-right" style="margin-left:auto;"></i>\n              </a>\n            </div>\n`;
+    }
+    if (curr.badge !== '당뇨 클리닉' && dmPillar) {
+      pillarHtml += `            <div class="post-topic-cluster-pillar">\n              <a href="./${dmPillar.filename}">\n                <i class="fa-solid fa-award" style="color:var(--color-accent);"></i>\n                <span>[심평원 당뇨 1등급 클리닉] ${dmPillar.label}</span>\n                <i class="fa-solid fa-arrow-right" style="margin-left:auto;"></i>\n              </a>\n            </div>\n`;
+    }
+    const listHtml = clusterItems.map(item => `              <li>\n                <a href="${item.url}">\n                  <span><i class="fa-solid fa-file-medical" style="color:var(--color-accent); margin-right:6px;"></i> ${item.title}</span>\n                  <i class="fa-solid fa-chevron-right" style="font-size:0.8rem; color:#64748b;"></i>\n                </a>\n              </li>`).join('\n');
+
+    const clusterBox = `          <!-- In-Article Topic Cluster Internal Links -->\n          <div class="post-topic-cluster">\n            <div class="post-topic-cluster-header">\n              <h3 class="post-topic-cluster-title">\n                <i class="fa-solid fa-layer-group"></i> 상우내과의원 [${curr.badge}] 주제별 연관 칼럼 묶음\n              </h3>\n              <span class="post-topic-cluster-badge">${curr.badge} 연관 가이드</span>\n            </div>\n${pillarHtml}            <ul class="post-topic-cluster-list">\n${listHtml}\n            </ul>\n          </div>`;
+
+    content = content.replace(/\s*<!-- In-Article Topic Cluster Internal Links -->\s*<div class="post-topic-cluster">[\s\S]*?<\/ul>\s*<\/div>/g, '');
+    content = content.replace(/\s*<\/div>\s*(<!-- GEO Clinic Location)/, `\n\n${clusterBox}\n        </div>\n\n        $1`);
+
+    fs.writeFileSync(filePath, content, 'utf8');
   });
 
-  console.log("Successfully rebuilt category-clustered recommended posts sidebars in all active blog files.");
+  console.log("Successfully rebuilt category-clustered sidebars and in-article topic clusters in all active blog files.");
 };
 
 rebuildSidebars();
